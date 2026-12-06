@@ -1,6 +1,10 @@
 <?php
-// Replace with your Paystack secret key
-$secretKey = 'sk_live_b7515d94b537fc8d9bc6cb1a23a3734ac06647da';
+// Paystack secret key is read from the environment, never commit it
+$secretKey = getenv('PAYSTACK_SECRET_KEY');
+if (empty($secretKey)) {
+    http_response_code(500);
+    die('Payment gateway not configured.');
+}
 
 if (isset($_GET['reference'])) {
     $reference = $_GET['reference'];
